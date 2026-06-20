@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palavras Cruzadas Candy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="candy-cloud cloud-one"></div>
+    <div class="candy-cloud cloud-two"></div>
+    <div class="candy-rain" aria-hidden="true"></div>
+
+    <main class="game-shell">
+      <section class="hero-panel" aria-label="Jogo de palavras cruzadas">
+        <div class="brand-block">
+          <div class="crown-gem" aria-hidden="true"></div>
+          <p class="eyebrow">Palavras cruzadas</p>
+          <h1>Candy Letras</h1>
+          <p class="subtitle">Complete a grade com palavras doces, brilhantes e coloridas.</p>
+        </div>
+
+        <div class="score-board" aria-live="polite">
+          <div>
+            <span class="score-label">Progresso</span>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <span id="progressBar"></span>
+          </div>
+          <div class="score-row">
+            <span><b id="filledCount">0</b>/<b id="totalCount">0</b> letras</span>
+            <span><b id="mistakeCount">0</b> erros</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="play-area">
+        <div class="board-wrap">
+          <div class="direction-tabs" role="tablist" aria-label="Direção da palavra">
+            <button id="acrossBtn" class="tab active" type="button">Horizontal</button>
+            <button id="downBtn" class="tab" type="button">Vertical</button>
+          </div>
+
+          <div id="board" class="crossword-board" aria-label="Grade de palavras cruzadas"></div>
+
+          <div class="toolbar" aria-label="Controles do jogo">
+            <button id="checkBtn" class="candy-button green" type="button">Conferir</button>
+            <button id="hintBtn" class="candy-button yellow" type="button">Dica</button>
+            <button id="revealBtn" class="candy-button pink" type="button">Revelar</button>
+            <button id="resetBtn" class="candy-button blue" type="button">Reiniciar</button>
+            <button id="soundBtn" class="icon-button" type="button" aria-pressed="true" title="Som ligado">♪</button>
+          </div>
+
+          <div id="message" class="message" aria-live="polite">Escolha uma pista para começar.</div>
+        </div>
+
+        <aside class="clue-panel">
+          <div class="clue-header">
+            <span class="lollipop" aria-hidden="true"></span>
+            <h2>Pistas</h2>
+          </div>
+          <div class="clue-columns">
+            <div>
+              <h3>Horizontais</h3>
+              <ol id="acrossClues" class="clue-list"></ol>
+            </div>
+            <div>
+              <h3>Verticais</h3>
+              <ol id="downClues" class="clue-list"></ol>
+            </div>
+          </div>
+
+          <div class="keyboard" aria-label="Teclado virtual">
+            <div id="keyboardRows"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <script src="script.js"></script>
+  </body>
+</html>
