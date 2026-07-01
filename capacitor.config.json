@@ -1,0 +1,10 @@
+{
+  "appId": "com.priscilanfs.candyletras",
+  "appName": "Candy Letras",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "backgroundColor": "#ff8ecb"
+  }
+}

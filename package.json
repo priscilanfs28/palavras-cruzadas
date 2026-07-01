@@ -1,0 +1,18 @@
+{
+  "name": "candy-letras",
+  "version": "1.0.0",
+  "description": "Candy Letras: Reino das Palavras para web e iOS.",
+  "private": true,
+  "scripts": {
+    "prepare:ios": "rm -rf www && mkdir -p www/assets/icons && cp index.html styles.css script.js manifest.webmanifest service-worker.js www/ && cp assets/icons/*.png www/assets/icons/",
+    "sync:ios": "npm run prepare:ios && cap sync ios",
+    "open:ios": "npm run sync:ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/ios": "^8.4.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.1"
+  }
+}
