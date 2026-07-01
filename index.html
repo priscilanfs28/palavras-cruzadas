@@ -3,50 +3,154 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Palavras Cruzadas Candy</title>
+    <title>Candy Letras: Reino das Palavras</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="map-view">
+    <a class="skip-link" href="#board">Pular para a grade</a>
     <div class="candy-cloud cloud-one"></div>
     <div class="candy-cloud cloud-two"></div>
     <div class="candy-rain" aria-hidden="true"></div>
 
-    <main class="game-shell">
+    <main class="game-shell" aria-labelledby="gameTitle">
       <section class="hero-panel" aria-label="Jogo de palavras cruzadas">
         <div class="brand-block">
           <div class="crown-gem" aria-hidden="true"></div>
-          <p class="eyebrow">Palavras cruzadas</p>
-          <h1>Candy Letras</h1>
-          <p class="subtitle">Complete a grade com palavras doces, brilhantes e coloridas.</p>
+          <p class="eyebrow">Aventura de palavras</p>
+          <h1 id="gameTitle">Candy Letras</h1>
+          <p class="subtitle">Cada palavra acende um pedaço do Reino Doce.</p>
         </div>
 
         <div class="score-board" aria-live="polite">
-          <div>
-            <span class="score-label">Progresso</span>
-            <strong id="progressText">0%</strong>
+          <div class="hud-grid">
+            <div>
+              <span class="score-label">Mundo</span>
+              <strong id="worldText">Vila</strong>
+            </div>
+            <div>
+              <span class="score-label">Moedas</span>
+              <strong id="coinText">0</strong>
+            </div>
+            <div>
+              <span class="score-label">XP</span>
+              <strong id="xpText">0</strong>
+            </div>
           </div>
-          <div class="progress-track">
+          <div
+            id="progressTrack"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Progresso da fase"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
             <span id="progressBar"></span>
           </div>
           <div class="score-row">
+            <span><b id="progressText">0%</b> completo</span>
             <span><b id="filledCount">0</b>/<b id="totalCount">0</b> letras</span>
             <span><b id="mistakeCount">0</b> erros</span>
+            <span><b id="comboCount">0</b>x combo</span>
           </div>
         </div>
       </section>
 
-      <section class="play-area">
-        <div class="board-wrap">
-          <div class="direction-tabs" role="tablist" aria-label="Direção da palavra">
-            <button id="acrossBtn" class="tab active" type="button">Horizontal</button>
-            <button id="downBtn" class="tab" type="button">Vertical</button>
+      <section class="systems-grid" aria-label="Campanha">
+        <aside class="map-panel">
+          <div class="map-home-top">
+            <div class="panel-heading">
+              <span class="mini-candy" aria-hidden="true"></span>
+              <div>
+                <p class="eyebrow small">Candy Letras</p>
+                <h2>Reino das Palavras</h2>
+              </div>
+            </div>
+            <div class="map-summary" aria-live="polite">
+              <span>Jogar agora</span>
+              <strong id="homeWorldText">Vila do Açúcar</strong>
+              <small id="homeLevelText">Fase 1: Doces Perdidos</small>
+            </div>
           </div>
 
-          <div id="board" class="crossword-board" aria-label="Grade de palavras cruzadas"></div>
+          <div class="kingdom-map-shell">
+            <div class="map-ribbon">Escolha uma fase</div>
+            <svg class="trail-line trail-line-desktop" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="trail-shadow" d="M144 585 C250 500 330 480 432 418 C520 340 575 560 677 517 C790 470 790 340 907 334 C1010 330 1000 470 1123 418 C1240 370 1260 280 1339 220" />
+              <path class="trail-main" d="M144 585 C250 500 330 480 432 418 C520 340 575 560 677 517 C790 470 790 340 907 334 C1010 330 1000 470 1123 418 C1240 370 1260 280 1339 220" />
+              <path class="trail-sparkle" d="M144 585 C250 500 330 480 432 418 C520 340 575 560 677 517 C790 470 790 340 907 334 C1010 330 1000 470 1123 418 C1240 370 1260 280 1339 220" />
+            </svg>
+            <svg class="trail-line trail-line-mobile" viewBox="0 0 360 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="trail-shadow" d="M122 960 C290 900 300 820 245 800 C118 766 62 704 130 648 C292 560 292 510 230 508 C82 504 54 410 130 367 C220 322 318 282 252 238" />
+              <path class="trail-main" d="M122 960 C290 900 300 820 245 800 C118 766 62 704 130 648 C292 560 292 510 230 508 C82 504 54 410 130 367 C220 322 318 282 252 238" />
+              <path class="trail-sparkle" d="M122 960 C290 900 300 820 245 800 C118 766 62 704 130 648 C292 560 292 510 230 508 C82 504 54 410 130 367 C220 322 318 282 252 238" />
+            </svg>
+            <div class="map-landmark landmark-rainbow" aria-hidden="true"></div>
+            <div class="map-landmark landmark-balloon balloon-one" aria-hidden="true"></div>
+            <div class="map-landmark landmark-balloon balloon-two" aria-hidden="true"></div>
+            <div class="map-landmark landmark-garden" aria-hidden="true"></div>
+            <div class="map-landmark landmark-lake" aria-hidden="true"></div>
+            <div class="map-landmark landmark-castle" aria-hidden="true"></div>
+            <div class="map-landmark landmark-forest" aria-hidden="true"></div>
+            <div class="map-landmark landmark-house" aria-hidden="true"></div>
+            <div id="levelMap" class="level-map trail-map" aria-label="Fases do reino"></div>
+          </div>
+
+          <div class="map-footer-row">
+            <div class="daily-card">
+              <span>Missão diária</span>
+              <strong id="dailyText">Complete uma fase hoje.</strong>
+            </div>
+            <div class="map-tip" aria-live="polite">
+              <span>Estrelas</span>
+              <strong id="homeStarText">☆☆☆ 0/3 na fase atual</strong>
+            </div>
+            <div id="mapNotice" class="map-world-banner" aria-live="polite">Toque na fase aberta para começar.</div>
+          </div>
+        </aside>
+
+        <aside class="story-panel">
+          <div class="mascot" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow small">História</p>
+            <h2 id="storyTitle">Luma, a guardiã</h2>
+            <p id="storyText">O reino perdeu o brilho das palavras mágicas.</p>
+            <div id="missionText" class="mission-chip">Recupere as letras brilhantes.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="play-area">
+        <div class="board-wrap">
+          <div class="level-strip">
+            <span id="levelBadge">Fase 1</span>
+            <span id="timerBadge">Sem tempo</span>
+            <span id="scoreText">0 pontos</span>
+            <span id="walletBadge">80 moedas</span>
+            <span id="starsPreview">☆☆☆</span>
+            <button id="mapBackBtn" class="icon-button map-back-button" type="button" title="Voltar ao mapa" aria-label="Voltar ao mapa">⌂</button>
+          </div>
+
+          <div class="direction-tabs" role="tablist" aria-label="Direção da palavra selecionada">
+            <button id="acrossBtn" class="tab active" type="button" role="tab" aria-selected="true">Horizontal</button>
+            <button id="downBtn" class="tab" type="button" role="tab" aria-selected="false">Vertical</button>
+          </div>
+
+          <div
+            id="board"
+            class="crossword-board"
+            role="grid"
+            aria-label="Grade de palavras cruzadas"
+            aria-describedby="currentClue message"
+          ></div>
 
           <div class="toolbar" aria-label="Controles do jogo">
             <button id="checkBtn" class="candy-button green" type="button">Conferir</button>
             <button id="hintBtn" class="candy-button yellow" type="button">Dica</button>
+            <button id="bombBtn" class="candy-button orange" type="button">Explodir</button>
+            <button id="cleanBtn" class="candy-button mint" type="button">Limpar</button>
             <button id="revealBtn" class="candy-button pink" type="button">Revelar</button>
             <button id="resetBtn" class="candy-button blue" type="button">Reiniciar</button>
             <button id="soundBtn" class="icon-button" type="button" aria-pressed="true" title="Som ligado">♪</button>
@@ -58,17 +162,31 @@
         <aside class="clue-panel">
           <div class="clue-header">
             <span class="lollipop" aria-hidden="true"></span>
-            <h2>Pistas</h2>
+            <div>
+              <h2>Pistas</h2>
+              <p id="currentClue" class="current-clue">A primeira palavra espera por você.</p>
+            </div>
           </div>
+
+          <div class="objective-box">
+            <h3>Objetivos</h3>
+            <ul id="objectiveList"></ul>
+          </div>
+
           <div class="clue-columns">
             <div>
               <h3>Horizontais</h3>
-              <ol id="acrossClues" class="clue-list"></ol>
+              <ol id="acrossClues" class="clue-list" aria-label="Pistas horizontais"></ol>
             </div>
             <div>
               <h3>Verticais</h3>
-              <ol id="downClues" class="clue-list"></ol>
+              <ol id="downClues" class="clue-list" aria-label="Pistas verticais"></ol>
             </div>
+          </div>
+
+          <div class="collection-box">
+            <h3>Coleção</h3>
+            <div id="collectionShelf" class="collection-shelf"></div>
           </div>
 
           <div class="keyboard" aria-label="Teclado virtual">
@@ -77,6 +195,21 @@
         </aside>
       </section>
     </main>
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-hidden="true">
+      <div class="result-card" tabindex="-1">
+        <div class="result-candy" aria-hidden="true"></div>
+        <p class="eyebrow small">Fase concluída</p>
+        <h2 id="resultTitle">Vitória doce!</h2>
+        <div id="resultStars" class="result-stars">☆☆☆</div>
+        <p id="resultSummary">O reino brilhou um pouco mais.</p>
+        <div class="result-actions">
+          <button id="nextLevelBtn" class="candy-button green" type="button">Próxima</button>
+          <button id="replayLevelBtn" class="candy-button yellow" type="button">Refazer</button>
+          <button id="closeResultBtn" class="candy-button blue" type="button">Mapa</button>
+        </div>
+      </div>
+    </div>
 
     <canvas id="confettiCanvas" aria-hidden="true"></canvas>
     <script src="script.js"></script>
